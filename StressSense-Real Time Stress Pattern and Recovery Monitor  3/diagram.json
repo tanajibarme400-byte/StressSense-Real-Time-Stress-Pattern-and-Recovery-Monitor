@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "author": "Tanaji Barme",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 38.4, "left": 4.84, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -58.9, "left": -77, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": -58.9, "left": -173, "attrs": {} },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": -72.8,
+      "left": 183.5,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -34.45,
+      "left": 105.6,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -15.25,
+      "left": 124.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 3.95,
+      "left": 134.4,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 213.6,
+      "left": -171,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-ili9341", "id": "lcd1", "top": -4.7, "left": 318, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": -48,
+      "left": -604.8,
+      "attrs": { "text": "1.BPM Input  \nSimulates heart-rate readings." }
+    },
+    { "type": "wokwi-text", "id": "text7", "top": 374.4, "left": 220.8, "attrs": { "text": "9" } },
+    { "type": "wokwi-text", "id": "text8", "top": 76.8, "left": 499.2, "attrs": { "text": "8" } },
+    { "type": "wokwi-text", "id": "text9", "top": -57.6, "left": 134.4, "attrs": { "text": "7" } },
+    {
+      "type": "wokwi-text",
+      "id": "text10",
+      "top": -86.4,
+      "left": 182.4,
+      "attrs": { "text": "6" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text11",
+      "top": 201.6,
+      "left": -172.8,
+      "attrs": { "text": "5\n" }
+    },
+    { "type": "wokwi-text", "id": "text12", "top": 38.4, "left": 48, "attrs": { "text": "4\n" } },
+    { "type": "wokwi-text", "id": "text13", "top": -86.4, "left": -48, "attrs": { "text": "3" } },
+    { "type": "wokwi-text", "id": "text14", "top": -86.4, "left": -144, "attrs": { "text": "2" } },
+    { "type": "wokwi-text", "id": "text15", "top": -86.4, "left": -240, "attrs": { "text": "1" } },
+    {
+      "type": "wokwi-text",
+      "id": "text2",
+      "top": 240,
+      "left": -595.2,
+      "attrs": { "text": "7)Resisters-protects LED" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text3",
+      "top": 211.2,
+      "left": -595.2,
+      "attrs": { "text": "6)LED- color-coded alert." }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text4",
+      "top": 153.6,
+      "left": -595.2,
+      "attrs": { "text": "5)Alert Buzzer \n Provides an elevated-score alert." }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text5",
+      "top": 268.8,
+      "left": -595.2,
+      "attrs": { "text": "8)TFT Display \n Shows live data, waveform and graphs." }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text6",
+      "top": 57.6,
+      "left": -595.2,
+      "attrs": { "text": "3)GSR Input \nSimulates skin conductance readings." }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text16",
+      "top": 105.6,
+      "left": -595.2,
+      "attrs": { "text": "4)ESP32 Controller \n Processes sensor data and controls the system." }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text17",
+      "top": 9.6,
+      "left": -595.2,
+      "attrs": { "text": "2)HRV Input \n Simulates heart-rate variability." }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text20",
+      "top": 316.8,
+      "left": -595.2,
+      "attrs": { "text": "9)Wires- Electrical Pathway" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot3", "top": -58.9, "left": -269, "attrs": {} },
+    {
+      "type": "wokwi-text",
+      "id": "text18",
+      "top": 441.6,
+      "left": 48,
+      "attrs": { "text": "StressSense-Real Time Stress Pattern and Recovery Monitor " }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot2:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot2:SIG", "esp:34", "green", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v9.6", "h153.6" ] ],
+    [ "pot1:SIG", "esp:35", "green", [ "v0" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot2:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "rgb1:R", "r1:2", "red", [ "v0" ] ],
+    [ "r1:1", "esp:25", "red", [ "v38.4", "h-105.6", "v134.4" ] ],
+    [ "rgb1:COM", "esp:GND.3", "white", [ "v38", "h-86.3", "v28.8" ] ],
+    [ "rgb1:G", "r2:2", "green", [ "v0" ] ],
+    [ "r2:1", "esp:26", "green", [ "v9.6", "h-124.8", "v153.6" ] ],
+    [ "rgb1:B", "r3:2", "blue", [ "v0" ] ],
+    [ "r3:1", "esp:27", "blue", [ "v28.8", "h144", "v240", "h-297.6", "v-115.2" ] ],
+    [ "bz1:2", "esp:18", "red", [ "h258.8", "v-153.6" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v9.6", "h115.2", "v-96" ] ],
+    [ "lcd1:VCC", "esp:3V3", "red", [ "v57.6", "h-422.4", "v-249.6" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "v67.2", "h-412.8", "v-134.4" ] ],
+    [ "lcd1:CS", "esp:5", "green", [ "v76.8", "h-268.8", "v-192" ] ],
+    [ "lcd1:RST", "esp:4", "green", [ "v86.4", "h-259.2", "v-182.4" ] ],
+    [ "lcd1:D/C", "esp:2", "green", [ "v96", "h-259.2", "v-153.6" ] ],
+    [ "lcd1:MOSI", "esp:23", "green", [ "v96", "h124.79", "v-412.8", "h-297.6", "v124.8" ] ],
+    [ "lcd1:SCK", "esp:18", "green", [ "v105.6", "h-268.81", "v-201.6" ] ],
+    [ "lcd1:LED", "esp:3V3", "red", [ "v124.8", "h-480.01", "v-307.2" ] ],
+    [ "lcd1:MISO", "esp:19", "green", [ "v134.4", "h-297.61", "v-268.8" ] ],
+    [ "pot3:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot3:SIG", "esp:33", "green", [ "v28.8", "h76.4", "v105.6" ] ],
+    [ "pot3:GND", "esp:GND.1", "black", [ "v48", "h96", "v134.4" ] ]
+  ],
+  "dependencies": {}
+}
